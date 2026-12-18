@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operator Guide — AllergenOps V1</title>
+  <meta name="description" content="How to operate AllergenOps locally: initial setup, recording supplier evidence, reviewing recipes, maintaining cross-contact records, and backing up workspace data.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://allergenops-site.vercel.app/guide">
+  <meta name="theme-color" content="#11161B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AllergenOps Operator Guide">
+  <meta property="og:url" content="https://allergenops-site.vercel.app/guide">
+  <link rel="icon" type="image/svg+xml" href="/brand-mark.svg">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="status-strip" role="region" aria-label="Product release status">
+    <div class="container status-strip-inner">
+      <span><span class="status-dot" aria-hidden="true"></span>PRE-LAUNCH · ENGLAND 14-CATEGORY V1 PROFILE</span>
+      <span>LOCAL-FIRST ARCHITECTURE · NO HOSTED CLOUD · NO LIVE CHECKOUT</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="AllergenOps home">
+        <img src="/brand-mark.svg" alt="" width="26" height="26">
+        <span>AllergenOps</span>
+        <span class="brand-tag">V1 Profile</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/#demo">Demo</a></li>
+          <li><a href="/guide" aria-current="page">Operator Guide</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="/pricing#enquire">Request info</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-links">
+      <li><a href="/">Overview <span aria-hidden="true">→</span></a></li>
+      <li><a href="/features">Features &amp; V1 scope <span aria-hidden="true">→</span></a></li>
+      <li><a href="/pricing">Pricing &amp; licensing <span aria-hidden="true">→</span></a></li>
+      <li><a href="/#demo">Interactive synthetic demo <span aria-hidden="true">→</span></a></li>
+      <li><a href="/guide">Operator guide <span aria-hidden="true">→</span></a></li>
+    </ul>
+    <a class="btn btn-primary" href="/pricing#enquire" style="width:100%">Request product information</a>
+  </div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span>Operator Guide</span>
+        </nav>
+        <span class="index-label"><span class="index-num">G1</span> Local-First Operations</span>
+        <h1 class="page-hero-title">Operator guide for single-site workspaces.</h1>
+        <p class="section-lead">
+          AllergenOps keeps records inside one browser profile on one HTTPS origin. Follow this operating sequence to maintain traceable evidence and safe local backups.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="guide-steps">
+          <article class="guide-step">
+            <span class="problem-idx">STEP 01</span>
+            <div>
+              <h3>Initial installation &amp; offline shell</h3>
+              <p>Open the application over HTTPS with an active internet connection so the service worker can install the static app shell. Offline loading only works on the same origin and browser profile after installation succeeds.</p>
+            </div>
+          </article>
+          <article class="guide-step">
+            <span class="problem-idx">STEP 02</span>
+            <div>
+              <h3>Register ingredients with supplier evidence</h3>
+              <p>Enter each purchased ingredient with its brand, supplier reference ID, and date received. For each of the 14 England categories, record verified status based on supplier documentation. Leave any missing or ambiguous category explicitly set to UNKNOWN.</p>
+            </div>
+          </article>
+          <article class="guide-step">
+            <span class="problem-idx">STEP 03</span>
+            <div>
+              <h3>Build versioned recipes &amp; sub-recipes</h3>
+              <p>Assemble recipes from linked ingredient revisions rather than free-text names. Whenever an ingredient is revised, dependent recipes are flagged so they can be recalculated and reviewed again before relying on internal matrices.</p>
+            </div>
+          </article>
+          <article class="guide-step">
+            <span class="problem-idx">STEP 04</span>
+            <div>
+              <h3>Complete human review</h3>
+              <p>Use the review queue to inspect evidence coverage separately from calculation completeness. Record clear written reasons whenever rejecting an incomplete record. Local operator labels are self-declared attribution markers, not authenticated identity.</p>
+            </div>
+          </article>
+          <article class="guide-step">
+            <span class="problem-idx">STEP 05</span>
+            <div>
+              <h3>Maintain the separate cross-contact register</h3>
+              <p>Document shared equipment, prep benches, and transfer pathways in the dedicated cross-contact register so operational controls stay distinct from direct recipe ingredients.</p>
+            </div>
+          </article>
+          <article class="guide-step">
+            <span class="problem-idx">STEP 06</span>
+            <div>
+              <h3>Export encrypted backups regularly</h3>
+              <p>Download manual workspace backups encrypted with AES-256-GCM / PBKDF2 using a strong passphrase. Store the passphrase separately—lost passphrases cannot be recovered. Remember that browser storage can be cleared by device resets or browser cleanup.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-lockup" href="/" aria-label="AllergenOps home">
+            <img src="/brand-mark.svg" alt="" width="24" height="24">
+            <span>AllergenOps</span>
+          </a>
+          <p style="margin:12px 0 0;max-width:42ch;font-size:13.5px;color:var(--ink-secondary)">
+            Local-first operational allergen recordkeeping software for independent food businesses in England. Built to keep supplier evidence, revisions, and unknowns visible.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/">Overview</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/#demo">Synthetic demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="/guide">Operator guide</a></li>
+            <li><a href="/#local-first">Local-first architecture</a></li>
+            <li><a href="/#boundaries">Scope &amp; limitations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Release Status</h4>
+          <ul>
+            <li><a href="/pricing#enquire">Pre-launch enquiry</a></li>
+            <li><span style="font-size:13px;color:var(--ink-muted)">Checkout: inactive</span></li>
+            <li><span style="font-size:13px;color:var(--ink-muted)">Profile: England V1</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>AllergenOps · England 14-category V1 profile · Operational recordkeeping software</span>
+        <span>Does not certify compliance or replace human verification</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js" defer></script>
+</body>
+</html>

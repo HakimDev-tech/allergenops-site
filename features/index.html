@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — AllergenOps V1 | Allergen Recordkeeping Software</title>
+  <meta name="description" content="Explore AllergenOps V1 features: ingredient register, supplier evidence links, versioned recipes, deterministic 14-category England allergen matrix, explicit UNKNOWN states, human review, CSV exports, and encrypted backups.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://allergenops-site.vercel.app/features">
+  <meta name="theme-color" content="#11161B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AllergenOps Features — England 14-Category V1">
+  <meta property="og:description" content="Structured local-first allergen recordkeeping features and explicit scope boundaries for independent food businesses in England.">
+  <meta property="og:url" content="https://allergenops-site.vercel.app/features">
+  <meta property="og:locale" content="en_GB">
+  <link rel="icon" type="image/svg+xml" href="/brand-mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AllergenOps",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web browser (local-first PWA)",
+    "url": "https://allergenops-site.vercel.app/",
+    "description": "Local-first operational allergen recordkeeping software for independent food businesses in England. Ingredient register, supplier evidence, versioned recipes, human review gates, and deterministic 14-category allergen matrices.",
+    "offers": {
+      "@type": "Offer",
+      "price": "49",
+      "priceCurrency": "USD",
+      "url": "https://allergenops-site.vercel.app/pricing",
+      "availability": "https://schema.org/PreOrder",
+      "description": "Planned V1 one-time single-site licence for one named independent food business in England (checkout inactive pending pre-launch review gates)."
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="status-strip" role="region" aria-label="Product release status">
+    <div class="container status-strip-inner">
+      <span><span class="status-dot" aria-hidden="true"></span>PRE-LAUNCH · ENGLAND 14-CATEGORY V1 PROFILE</span>
+      <span>LOCAL-FIRST ARCHITECTURE · NO HOSTED CLOUD · NO LIVE CHECKOUT</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="/" aria-label="AllergenOps home">
+        <img src="/brand-mark.svg" alt="" width="26" height="26">
+        <span>AllergenOps</span>
+        <span class="brand-tag">V1 Profile</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features" aria-current="page">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/#demo">Demo</a></li>
+          <li><a href="/guide">Operator Guide</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="/pricing#enquire">Request info</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer-links">
+      <li><a href="/">Overview <span aria-hidden="true">→</span></a></li>
+      <li><a href="/features">Features &amp; V1 scope <span aria-hidden="true">→</span></a></li>
+      <li><a href="/pricing">Pricing &amp; licensing <span aria-hidden="true">→</span></a></li>
+      <li><a href="/#demo">Interactive synthetic demo <span aria-hidden="true">→</span></a></li>
+      <li><a href="/guide">Operator guide <span aria-hidden="true">→</span></a></li>
+    </ul>
+    <a class="btn btn-primary" href="/pricing#enquire" style="width:100%">Request product information</a>
+  </div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span>Features</span>
+        </nav>
+        <span class="index-label"><span class="index-num">F1</span> Product Features &amp; Scope</span>
+        <h1 class="page-hero-title">Complete V1 feature specification for independent kitchens.</h1>
+        <p class="section-lead">
+          AllergenOps is local-first operational recordkeeping software designed for one independent food business in England. Every feature listed below belongs to the V1 specification—without inflated compliance claims or hidden cloud requirements.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/pricing">View planned pricing (USD 49)</a>
+          <a class="btn btn-secondary" href="/#demo">Try synthetic matrix demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-header section-header--single">
+          <div>
+            <span class="index-label">Structured Specification</span>
+            <h2 class="section-title">Capability matrix</h2>
+          </div>
+        </div>
+        <div class="feature-matrix-table-wrap">
+          <table class="feature-matrix-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Capability</th>
+                <th>Operational Purpose</th>
+                <th>V1 Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">01 · Records</td>
+                <td><strong>Ingredient register</strong></td>
+                <td>Store purchased ingredients with brand, internal reference, and revision numbers.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">02 · Evidence</td>
+                <td><strong>Supplier references &amp; evidence</strong></td>
+                <td>Link allergen assertions to specification IDs, dates, and operator notes.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">03 · Recipes</td>
+                <td><strong>Versioned recipes &amp; sub-recipes</strong></td>
+                <td>Compose dishes from ingredient revisions and nested house preparations; flag dependent recipes on change.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">04 · Matrix</td>
+                <td><strong>Deterministic 14-category England matrix</strong></td>
+                <td>Roll up ingredient assertions across the 14 England regulated allergen categories.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">05 · Safety UX</td>
+                <td><strong>Explicit UNKNOWN states</strong></td>
+                <td>Keep missing or insufficient supplier evidence visibly unresolved with a hatched slate indicator.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">06 · Review</td>
+                <td><strong>Human review queue</strong></td>
+                <td>Verify ingredients and approve or reject recipe drafts with mandatory written rejection reasons.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">07 · Transfer</td>
+                <td><strong>Separate cross-contact register</strong></td>
+                <td>Record operational transfer pathways separately from deliberate recipe ingredients.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">08 · Audit</td>
+                <td><strong>Revision history &amp; change tracking</strong></td>
+                <td>Retain prior revisions, timestamps, and self-declared local operator attribution labels.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">09 · Export</td>
+                <td><strong>CSV exports &amp; printable internal matrices</strong></td>
+                <td>Export UTF-8 CSV registers (with formula neutralization) and print internal kitchen matrices.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">10 · Storage</td>
+                <td><strong>Browser-local IndexedDB &amp; encrypted backups</strong></td>
+                <td>Store records locally inside one browser profile and download AES-256-GCM passphrase-encrypted backup files.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">11 · Offline</td>
+                <td><strong>Static PWA offline shell</strong></td>
+                <td>Loads offline after successful initial visit and service-worker installation on the same HTTPS origin.</td>
+                <td><span class="state-badge state--absent">Included</span></td>
+              </tr>
+              <tr>
+                <td class="mono">Exclusions</td>
+                <td><strong>Cloud sync, multi-site, legal certification</strong></td>
+                <td>No hosted database, no multi-site collaboration, no regulatory certification, no PPDS/consumer legal labels.</td>
+                <td><span class="state-badge state--contains">Not included</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="scope-grid">
+          <div class="scope-col scope-col--in">
+            <span class="index-label">Target Buyer Fit</span>
+            <h3>Who AllergenOps is built for</h3>
+            <ul class="scope-list">
+              <li><span class="scope-marker scope-marker--in" aria-hidden="true">✓</span><span>Independent bakeries, cafés, delis, and kitchens operating one site in England.</span></li>
+              <li><span class="scope-marker scope-marker--in" aria-hidden="true">✓</span><span>Operators wanting structured local records without monthly cloud SaaS subscriptions.</span></li>
+              <li><span class="scope-marker scope-marker--in" aria-hidden="true">✓</span><span>Teams disciplined enough to review supplier specs and maintain manual encrypted backups.</span></li>
+            </ul>
+          </div>
+          <div class="scope-col scope-col--out">
+            <span class="index-label">Explicit Product Boundaries</span>
+            <h3>AllergenOps does NOT:</h3>
+            <ul class="scope-list">
+              <li><span class="scope-marker scope-marker--out" aria-hidden="true">×</span><span>Certify regulatory compliance or provide legal advice.</span></li>
+              <li><span class="scope-marker scope-marker--out" aria-hidden="true">×</span><span>Guarantee allergen absence or analyse food composition.</span></li>
+              <li><span class="scope-marker scope-marker--out" aria-hidden="true">×</span><span>Authenticate supplier documentation or auto-validate cross-contact controls.</span></li>
+              <li><span class="scope-marker scope-marker--out" aria-hidden="true">×</span><span>Generate PPDS, prepacked, or consumer-facing legal labels.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-lockup" href="/" aria-label="AllergenOps home">
+            <img src="/brand-mark.svg" alt="" width="24" height="24">
+            <span>AllergenOps</span>
+          </a>
+          <p style="margin:12px 0 0;max-width:42ch;font-size:13.5px;color:var(--ink-secondary)">
+            Local-first operational allergen recordkeeping software for independent food businesses in England. Built to keep supplier evidence, revisions, and unknowns visible.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/">Overview</a></li>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/#demo">Synthetic demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="/guide">Operator guide</a></li>
+            <li><a href="/#local-first">Local-first architecture</a></li>
+            <li><a href="/#boundaries">Scope &amp; limitations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Release Status</h4>
+          <ul>
+            <li><a href="/pricing#enquire">Pre-launch enquiry</a></li>
+            <li><span style="font-size:13px;color:var(--ink-muted)">Checkout: inactive</span></li>
+            <li><span style="font-size:13px;color:var(--ink-muted)">Profile: England V1</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>AllergenOps · England 14-category V1 profile · Operational recordkeeping software</span>
+        <span>Does not certify compliance or replace human verification</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js" defer></script>
+</body>
+</html>
