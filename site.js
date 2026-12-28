@@ -6,7 +6,7 @@
   "use strict";
 
   /* Integration point: set a verified business email address when configured. */
-  var CONTACT_EMAIL = "";
+  var CONTACT_EMAIL = "a.koumad.pro@gmail.com";
 
   var prefersReducedMotion =
     typeof window.matchMedia === "function" &&
