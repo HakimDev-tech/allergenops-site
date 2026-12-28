@@ -1,5 +1,5 @@
-/* AllergenOps — Product Landing Page Interactions
- * Zero external dependencies. CSP-safe (no eval, no inline handlers).
+/* AllergenOps — Dark Kinetic Precision Interactions & WebGL Fluid Shader
+ * Zero external dependencies. 100% CSP-safe (no eval, no inline handlers, no CDN).
  * All demonstration records are strictly synthetic illustrative data.
  */
 (function () {
@@ -11,6 +11,227 @@
   var prefersReducedMotion =
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── 0. Native WebGL GLSL Fluid Shader (Hero) ───────────────────────── */
+  function initHeroShader() {
+    if (prefersReducedMotion) return;
+    var canvas = document.getElementById("hero-gl-canvas");
+    if (!canvas) return;
+
+    var gl = null;
+    try {
+      gl =
+        canvas.getContext("webgl", {
+          alpha: true,
+          antialias: false,
+          depth: false,
+          powerPreference: "low-power"
+        }) ||
+        canvas.getContext("experimental-webgl", {
+          alpha: true,
+          antialias: false,
+          depth: false
+        });
+    } catch (_err) {
+      return;
+    }
+    if (!gl) return;
+
+    var vertSrc = [
+      "attribute vec2 a_pos;",
+      "void main() {",
+      "  gl_Position = vec4(a_pos, 0.0, 1.0);",
+      "}"
+    ].join("\n");
+
+    var fragSrc = [
+      "precision mediump float;",
+      "uniform vec2 u_res;",
+      "uniform float u_time;",
+      "uniform vec2 u_mouse;",
+      "",
+      "float hash(vec2 p) {",
+      "  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);",
+      "}",
+      "",
+      "float noise(vec2 p) {",
+      "  vec2 i = floor(p);",
+      "  vec2 f = fract(p);",
+      "  vec2 u = f * f * (3.0 - 2.0 * f);",
+      "  return mix(",
+      "    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),",
+      "    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),",
+      "    u.y",
+      "  );",
+      "}",
+      "",
+      "float fbm(vec2 p) {",
+      "  float v = 0.0;",
+      "  float a = 0.5;",
+      "  mat2 m = mat2(0.8, 0.6, -0.6, 0.8);",
+      "  for (int i = 0; i < 4; i++) {",
+      "    v += a * noise(p);",
+      "    p = m * p * 2.02;",
+      "    a *= 0.5;",
+      "  }",
+      "  return v;",
+      "}",
+      "",
+      "void main() {",
+      "  vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));",
+      "  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);",
+      "  vec2 mp = (u_mouse - 0.5) * 0.45;",
+      "  float t = u_time * 0.16;",
+      "",
+      "  vec2 q = vec2(fbm(p * 1.45 + vec2(t, -t * 0.5) + mp), fbm(p * 1.45 + vec2(4.2, 1.7) - t * 0.4));",
+      "  float r = fbm(p * 1.7 + 2.2 * q + vec2(t * 0.35, t * 0.25));",
+      "",
+      "  float contour = smoothstep(0.32, 0.72, r);",
+      "  float ridge = smoothstep(0.47, 0.52, r) * (1.0 - smoothstep(0.52, 0.58, r));",
+      "",
+      "  vec3 obsidian = vec3(0.031, 0.039, 0.059);",
+      "  vec3 deepBlue = vec3(0.039, 0.141, 0.388);",
+      "  vec3 cobalt = vec3(0.184, 0.420, 1.0);",
+      "  vec3 iceCyan = vec3(0.490, 0.827, 0.988);",
+      "",
+      "  vec3 col = mix(obsidian, deepBlue, contour * 0.78);",
+      "  col += cobalt * pow(max(r - 0.35, 0.0), 2.1) * 0.65;",
+      "  col += iceCyan * ridge * 0.24;",
+      "",
+      "  float radial = smoothstep(1.35, 0.12, length(p - vec2(0.28, 0.08)));",
+      "  col = mix(obsidian, col, 0.45 + 0.55 * radial);",
+      "  float vig = smoothstep(1.15, 0.25, length((uv - vec2(0.5)) * vec2(1.25, 1.15)));",
+      "  col *= mix(0.62, 1.0, vig);",
+      "",
+      "  gl_FragColor = vec4(col, 0.92);",
+      "}"
+    ].join("\n");
+
+    function compile(type, src) {
+      var sh = gl.createShader(type);
+      if (!sh) return null;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    var vs = compile(gl.VERTEX_SHADER, vertSrc);
+    var fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) return;
+
+    var prog = gl.createProgram();
+    if (!prog) return;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    var buf = gl.createBuffer();
+    if (!buf) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW
+    );
+
+    var posLoc = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    var uRes = gl.getUniformLocation(prog, "u_res");
+    var uTime = gl.getUniformLocation(prog, "u_time");
+    var uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+    var mouseX = 0.5;
+    var mouseY = 0.5;
+    var targetX = 0.5;
+    var targetY = 0.5;
+    var isVisible = true;
+    var rafId = 0;
+    var start = performance.now();
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var rect = canvas.getBoundingClientRect();
+      var w = Math.max(1, Math.floor(rect.width * dpr));
+      var h = Math.max(1, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    function render(now) {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      mouseX += (targetX - mouseX) * 0.05;
+      mouseY += (targetY - mouseY) * 0.05;
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (now - start) * 0.001);
+      gl.uniform2f(uMouse, mouseX, mouseY);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      rafId = window.requestAnimationFrame(render);
+    }
+
+    function ensureLoop() {
+      if (!rafId && isVisible && !document.hidden) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener(
+      "pointermove",
+      function (e) {
+        if (window.innerWidth > 0 && window.innerHeight > 0) {
+          targetX = e.clientX / window.innerWidth;
+          targetY = 1.0 - e.clientY / window.innerHeight;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        ensureLoop();
+      }
+    });
+
+    if (typeof IntersectionObserver !== "undefined") {
+      var heroObs = new IntersectionObserver(
+        function (entries) {
+          if (entries[0]) {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) ensureLoop();
+            else if (rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          }
+        },
+        { threshold: 0.01 }
+      );
+      heroObs.observe(canvas);
+    }
+
+    canvas.classList.add("is-ready");
+    ensureLoop();
+  }
+
+  initHeroShader();
 
   /* ── 1. Mobile Navigation Drawer ────────────────────────────────────── */
   var navToggle = document.getElementById("nav-toggle");
@@ -57,7 +278,7 @@
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
     );
     for (var k = 0; k < revealEls.length; k++) {
       observer.observe(revealEls[k]);

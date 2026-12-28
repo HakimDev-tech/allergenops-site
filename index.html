@@ -7,7 +7,7 @@
   <meta name="description" content="Local-first operational recordkeeping for independent food businesses in England. Track ingredient evidence, versioned recipes, human-reviewed 14-category allergen matrices, and explicit UNKNOWN states.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://allergenops-site.vercel.app/">
-  <meta name="theme-color" content="#11161B">
+  <meta name="theme-color" content="#080A0F">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website">
@@ -52,7 +52,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="#top" aria-label="AllergenOps home">
-        <img src="/brand-mark.svg" alt="" width="26" height="26">
+        <img src="/brand-mark.svg" alt="" width="28" height="28">
         <span>AllergenOps</span>
         <span class="brand-tag">V1 Profile</span>
       </a>
@@ -70,7 +70,7 @@
 
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
@@ -94,6 +94,7 @@
   <main id="main-content">
     <!-- SECTION 01: BRAND INTRODUCTION / HERO -->
     <section class="hero" id="top">
+      <canvas class="hero-gl-canvas" id="hero-gl-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="hero-kicker-row">
@@ -423,7 +424,7 @@
               <strong style="font-size:15px">House Brioche Bun — Formulation Matrix</strong>
               <span class="demo-synthetic-tag">Illustrative Synthetic Data</span>
             </div>
-            <span class="mono" style="font-size:11px;color:#a6b0ba">ENGLAND 14-CATEGORY PROFILE</span>
+            <span class="mono" style="font-size:11px;color:var(--ink-secondary)">ENGLAND 14-CATEGORY PROFILE</span>
           </div>
 
           <div class="demo-controls">
@@ -505,7 +506,7 @@
                 <div id="insp-note">Emulsifier source sheet not yet uploaded. AllergenOps keeps Soya visibly UNKNOWN rather than assuming absence.</div>
               </div>
 
-              <p style="margin:4px 0 0;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted)">
+              <p style="margin:4px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">
                 Note: All names, batch references, and states above are synthetic demonstration records and never connect to customer data.
               </p>
             </aside>
@@ -721,7 +722,7 @@
           <p class="section-lead">
             This landing page does not pretend to collect leads into a hidden backend or activate a live checkout. Copy the structured inquiry brief below to request product documentation, schedule a walkthrough, or register interest once the pre-launch review gates clear.
           </p>
-          <p style="margin:20px 0 0;font-family:var(--font-mono);font-size:11.5px;color:#8cb7f2">
+          <p style="margin:20px 0 0;font-family:var(--font-mono);font-size:11.5px;color:var(--accent-ice)">
             What happens next: when you send the copied brief to the configured AllergenOps contact address, you receive V1 scope details, hosting notes, and current release-gate status.
           </p>
         </div>
